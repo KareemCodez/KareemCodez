@@ -1,7 +1,7 @@
 # KareemCodez
 
 <p align="center">
-  <img src="./assets/devroom.gif" width="960" alt="Animated emerald pixel-art developer room with a Cairo weather window, recent public commits, an orange kitten playing with yarn and a gray kitten sleeping on a cushion." />
+  <img src="./assets/devroom.gif" width="1600" alt="Animated emerald pixel-art developer room with a Cairo weather window, recent public commits, an orange kitten playing with yarn and a gray kitten sleeping on a cushion." />
 </p>
 
 <p align="center">

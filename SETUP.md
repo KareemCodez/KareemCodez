@@ -15,7 +15,7 @@ An original animated pixel-art GitHub profile for KareemCodez.
 4. In GitHub, open the repository's **Settings → Actions → General**. Ensure Actions are enabled and the workflow is permitted to write repository contents. The YAML requests only contents: write. A branch protection rule that prevents bot pushes must be adjusted by you or the workflow will fail.
 5. Open **Actions → Refresh DevRoom → Run workflow**, using the default branch. Wait for the green check and visit https://github.com/KareemCodez.
 
-The checked-in initial image is a real Cairo weather and public-commit snapshot from the build. The first successful workflow refreshes it; no demo data is committed to the profile assets.
+The checked-in initial image uses the last successfully fetched Cairo weather and public-commit snapshot if current API access is unavailable. The first successful workflow refreshes it; no demo data is committed to the profile assets.
 
 ## Run locally
 
@@ -53,11 +53,11 @@ python scripts/generate.py --offline
 
 ## How it works
 
-- The generator paints every pixel, sprite, piece of furniture and skyline in Python/Pillow. No downloaded art, scripts in the README, web hosting, or other assets are needed.
-- The 960×560 GIF has 32 frames at 110 ms each and loops forever. The orange kitten follows rolling yarn; the gray kitten breathes and dreams. Weather-related precipitation, clouds, stars, and the terminal cursor also animate.
+- The generator paints original sprites, furniture, textures, and a stylized Cairo skyline in Python/Pillow. Artwork is rendered on an 800×450 grid and enlarged 2× with nearest-neighbor sampling; text is rendered at native output resolution. No downloaded art, scripts in the README, web hosting, or other assets are needed.
+- The 1600×900 GIF has 120 frames at 60 ms each (16.67 FPS) and loops forever. The orange kitten walks, runs, pauses, jumps, and follows rolling yarn; the gray kitten breathes, stretches, flicks its ears and tail, and dreams. Weather-related precipitation, clouds, stars, and the terminal cursor also animate.
 - Every 30 minutes, at minutes 07 and 37 UTC, Actions fetches current weather and four recent *indexed* public default-branch commits authored by your GitHub account. Commit searches may lag or miss work on unmerged branches, inaccessible repositories or commits whose author is not linked to your account.
 - The clock is rendered using the IANA Africa/Cairo time zone (including DST). Current weather, sunrise and sunset are from [Open-Meteo](https://open-meteo.com/en/docs), using central Cairo coordinates rather than any personal address.
-- The GitHub API searches public commits only. A default Actions GITHUB_TOKEN is used where available; manual local runs are anonymous by default. No PAT is required.
+- The GitHub API searches public commits only. A default Actions GITHUB_TOKEN is used where available; manual local runs are anonymous by default. If GitHub rejects a scoped Actions token, the public-only search is retried anonymously. No PAT is required.
 - If either API fails, the last successful response is retained in assets/cache.json and that source is marked cached. If no cache exists, the graphic explicitly says the source is unavailable. Time-of-day selection falls back to approximate Cairo day/night hours if today's sunrise/sunset is missing. Cached weather may be out of date.
 - The clock and weather are snapshots, not real-time streams; GitHub may delay scheduled workflows or cache the displayed image. The kitten animations run independently of updates.
 - Each refresh changes tracked image assets, so the Git history will grow over time. The bot's generated refresh commits are excluded from the board. You can edit the cron to hourly if you prefer fewer updates (e.g. '7 * * * *').
@@ -65,7 +65,7 @@ python scripts/generate.py --offline
 
 ## Customize
 
-- scripts/generate.py: Cairo coordinates, color palette, furniture, cat sprites, title, graphics and frame count.
+- scripts/generate.py: Cairo coordinates, data fetch/cache, output validation. scripts/art.py: room illustration, palette, cat sprites, native-resolution typography and animation timing.
 - .github/workflows/devroom.yml: refresh frequency.
 - README.md: wording and profile links.
 - Use --user USERNAME to change the commit author in local rendering; Actions uses the repository owner. Other identity labels are designed for Kareem.
